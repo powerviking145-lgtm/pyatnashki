@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0f3f2a">
+    <meta name="description" content="Мобильная браузерная игра Пятнашки (15 Puzzle)">
+    <link rel="manifest" href="manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <title>ПЯТНАШКИ ОТ ТСХАШКИ</title>
+</head>
+<body>
+    <div class="app">
+        <!-- Название игры -->
+        <div class="brand">
+            <img class="brand__logo" src="assets/logo-company.png" alt="Логотип компании">
+            <h1 class="title">ПЯТНАШКИ ОТ ТСХАШКИ</h1>
+        </div>
+
+        <!-- Счётчики: ходы и таймер -->
+        <div class="stats">
+            <div class="stats__moves">Ходы: <span id="moves-count">000</span></div>
+            <div class="stats__timer">&#x23F1; <span id="timer">00:00</span></div>
+        </div>
+
+        <!-- Игровое поле 4x4 -->
+        <div class="board" id="board"></div>
+
+        <!-- Кнопка "Новая игра" -->
+        <button class="btn btn--new-game" id="btn-new-game">НОВАЯ ИГРА</button>
+
+        <!-- Рекорд -->
+        <div class="record" id="record">Рекорд: --- ходов</div>
+
+        <!-- Кнопка звука -->
+        <button class="btn-sound" id="btn-sound">&#x1F50A;</button>
+
+        <!-- Оверлей победы -->
+        <div class="overlay" id="overlay" hidden>
+            <div class="overlay__content">
+                <div class="overlay__title">&#x1F389; ПОБЕДА!</div>
+                <div class="overlay__stat">Ходов: <span id="win-moves">0</span></div>
+                <div class="overlay__stat">Время: <span id="win-time">00:00</span></div>
+                <div class="overlay__stat overlay__stat--reward">Награда: <span id="win-reward">0</span> &#x2B50;</div>
+                <button class="btn btn--claim" id="btn-claim">Забрать <span id="claim-amount">0</span> &#x2B50;</button>
+                <button class="btn btn--restart" id="btn-restart">Ещё раз</button>
+            </div>
+        </div>
+
+        <!-- Контейнер конфетти -->
+        <div class="confetti-container" id="confetti-container"></div>
+    </div>
+
+    <script type="module" src="js/game.js"></script>
+</body>
+</html>

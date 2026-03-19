@@ -1,0 +1,352 @@
+/* style.css -- Mobile-first стили, safe areas, анимации */
+
+:root {
+    --bg-main: #0f3f2a;
+    --bg-board: #145734;
+    --tile-bg: #166a39;
+    --text-main: #f7f7f7;
+    --text-soft: #cfe0d6;
+    --text-muted: #b6dc79;
+    --accent-start: #6bc04b;
+    --accent-end: #166a39;
+    --surface-soft: #d9ebbf;
+    --border-soft: rgba(207, 224, 213, 0.25);
+    --border-tile: rgba(247, 247, 247, 0.18);
+    --correct-glow: rgba(182, 220, 121, 0.5);
+}
+
+/* Сброс */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+}
+
+html, body {
+    overflow: hidden;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    touch-action: manipulation;
+    font-family: 'Press Start 2P', monospace;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+}
+
+/* Контейнер приложения с safe areas */
+.app {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Название */
+.brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.brand__logo {
+    width: clamp(56px, 16vw, 72px);
+    height: clamp(56px, 16vw, 72px);
+    object-fit: contain;
+}
+
+.title {
+    font-size: clamp(14px, 4.5vw, 18px);
+    text-align: center;
+    margin-bottom: 0;
+    background: linear-gradient(135deg, var(--accent-start), var(--accent-end));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Счётчики */
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-bottom: 16px;
+    font-size: clamp(9px, 2.8vw, 12px);
+    color: var(--text-soft);
+}
+
+.stats__moves,
+.stats__timer {
+    letter-spacing: 1px;
+}
+
+/* Игровое поле */
+.board {
+    width: min(90vw, 400px);
+    height: min(90vw, 400px);
+    background-color: var(--bg-board);
+    border: 2px solid var(--border-soft);
+    border-radius: 16px;
+    padding: 6px;
+    position: relative;
+    flex-shrink: 0;
+}
+
+/* Плитка */
+.tile {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--tile-bg);
+    border-radius: 12px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(14px, 4vw, 20px);
+    cursor: pointer;
+    transition: transform 150ms ease-out;
+    will-change: transform;
+    border: 1px solid var(--border-tile);
+}
+
+/* Подсветка правильной позиции */
+.tile--correct {
+    border: 1px solid var(--correct-glow);
+}
+
+/* Анимация "нельзя" */
+@keyframes shake {
+    0%, 100% { transform: var(--tile-translate); }
+    25% { transform: var(--tile-translate) translateX(-3px); }
+    75% { transform: var(--tile-translate) translateX(3px); }
+}
+
+.tile--shake {
+    animation: shake 200ms ease-in-out;
+}
+
+/* Анимация победного подпрыгивания */
+@keyframes bounce {
+    0%, 100% { transform: var(--tile-translate); }
+    50% { transform: var(--tile-translate) translateY(-10px); }
+}
+
+.tile--bounce {
+    animation: bounce 300ms ease-in-out;
+}
+
+/* Анимация разлёта при новой игре */
+@keyframes scatter {
+    0% { transform: var(--tile-translate); opacity: 1; }
+    100% { transform: var(--scatter-translate); opacity: 0; }
+}
+
+.tile--scatter {
+    animation: scatter 200ms ease-in forwards;
+}
+
+/* Анимация сбора при новой игре */
+@keyframes gather {
+    0% { transform: var(--scatter-translate); opacity: 0; }
+    100% { transform: var(--tile-translate); opacity: 1; }
+}
+
+.tile--gather {
+    animation: gather 300ms ease-out forwards;
+}
+
+/* Кнопка базовая */
+.btn {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(10px, 2.8vw, 13px);
+    border: none;
+    border-radius: 12px;
+    padding: 14px 28px;
+    cursor: pointer;
+    color: var(--text-main);
+    letter-spacing: 1px;
+    transition: opacity 0.2s, transform 0.1s;
+    touch-action: manipulation;
+}
+
+.btn:active {
+    transform: scale(0.96);
+    opacity: 0.85;
+}
+
+/* Кнопка "Новая игра" */
+.btn--new-game {
+    margin-top: 20px;
+    background: linear-gradient(135deg, var(--accent-start), var(--accent-end));
+    width: min(80vw, 340px);
+}
+
+/* Рекорд */
+.record {
+    margin-top: 12px;
+    font-size: clamp(8px, 2.2vw, 10px);
+    color: var(--text-muted);
+}
+
+/* Кнопка звука */
+.btn-sound {
+    position: absolute;
+    top: calc(12px + env(safe-area-inset-top));
+    right: 12px;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    touch-action: manipulation;
+    color: var(--text-main);
+    z-index: 10;
+}
+
+/* ===== Оверлей победы ===== */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    opacity: 0;
+    animation: fadeIn 300ms ease-out forwards;
+}
+
+.overlay[hidden] {
+    display: none;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.overlay__content {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 24px;
+}
+
+.overlay__title {
+    font-size: clamp(18px, 5.5vw, 26px);
+    background: linear-gradient(135deg, var(--accent-start), var(--accent-end));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+}
+
+.overlay__stat {
+    font-size: clamp(10px, 3vw, 14px);
+    color: var(--text-soft);
+}
+
+.overlay__stat--reward {
+    color: var(--surface-soft);
+}
+
+/* Кнопки оверлея - slide-up */
+.btn--claim,
+.btn--restart {
+    width: min(75vw, 300px);
+    opacity: 0;
+    transform: translateY(30px);
+    animation: slideUp 400ms ease-out forwards;
+    animation-delay: 500ms;
+}
+
+.btn--claim {
+    background: linear-gradient(135deg, var(--accent-start), var(--accent-end));
+}
+
+.btn--restart {
+    background-color: #2f8f4f;
+    animation-delay: 600ms;
+}
+
+/* Состояния кнопки "Забрать" */
+.btn--claim.sending {
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.btn--claim.success {
+    background: #6bc04b;
+    pointer-events: none;
+}
+
+.btn--claim.error {
+    background: #e74c3c;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== Конфетти ===== */
+.confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 99;
+    overflow: hidden;
+}
+
+.confetti-piece {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    top: -10px;
+    animation: confettiFall var(--fall-duration) linear forwards;
+    transform: rotate(var(--rotation));
+}
+
+@keyframes confettiFall {
+    0% {
+        top: -10px;
+        opacity: 1;
+        transform: rotate(var(--rotation)) translateX(0);
+    }
+    100% {
+        top: 110vh;
+        opacity: 0;
+        transform: rotate(calc(var(--rotation) + 720deg)) translateX(var(--drift));
+    }
+}

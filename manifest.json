@@ -1,0 +1,22 @@
+{
+    "name": "ПЯТНАШКИ ОТ ТСХАШКИ",
+    "short_name": "ТСХАШКИ",
+    "description": "Мобильная браузерная игра Пятнашки (15 Puzzle)",
+    "start_url": "./index.html",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#0f3f2a",
+    "theme_color": "#0f3f2a",
+    "icons": [
+        {
+            "src": "assets/logo-company-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "assets/logo-company-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}
